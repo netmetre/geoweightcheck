@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoweightcheck"
+dynamic = ["version"]
+description = "Check whether a comparison of spatial models depends on how regions are weighted"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Fatih Gültekin" }]
+keywords = ["spatial cross-validation", "model comparison", "geographic weighting", "air quality"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/netmetre/geoweightcheck"
+
+[project.scripts]
+geoweightcheck = "geoweightcheck.cli:main"
+
+[tool.hatch.version]
+path = "src/geoweightcheck/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "examples", "README.md", "LICENSE", "CITATION.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

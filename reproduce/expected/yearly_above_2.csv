@@ -1,0 +1,3 @@
+set,pairs,changed,expected,p
+all provinces,165,5,1.03285,0.06844657767111645
+without Istanbul,245,0,0.75305,1.0

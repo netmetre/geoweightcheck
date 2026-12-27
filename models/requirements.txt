@@ -1,0 +1,14 @@
+# Versions recorded for the additional tests (Python 3.12)
+numpy==2.3.5
+pandas==3.0.1
+pyarrow==26.0.1
+pyproj==3.7.2
+lightgbm==4.6.0
+scipy==1.16.3
+# wells/well_logs.py and turkey/cbs_modelleme_original.py (version not recorded here)
+scikit-learn
+# Needed only for turkey/cbs_modelleme_original.py (versions not recorded here)
+xgboost
+geopandas
+pykrige
+torch

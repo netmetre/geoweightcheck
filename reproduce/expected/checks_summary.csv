@@ -1,0 +1,69 @@
+check,pollutant,flips,max_lead_pct,best_first,best_second,pairs
+equal vs pooled,PM10,0,0.0,LightGBM+IDW,LightGBM+IDW,
+equal vs station,PM10,0,0.0,LightGBM+IDW,LightGBM+IDW,
+equal vs population,PM10,1,0.27269548357911166,LightGBM+IDW,Kriging,
+equal vs area,PM10,1,0.5150690312554622,LightGBM+IDW,Kriging,
+pooled vs station,PM10,0,0.0,LightGBM+IDW,LightGBM+IDW,
+pooled vs population,PM10,1,0.27269548357911166,LightGBM+IDW,Kriging,
+pooled vs area,PM10,1,0.5150690312554622,LightGBM+IDW,Kriging,
+rmse_equal vs rmse_pooled,PM10,1,0.13077313522379921,LightGBM+IDW,LightGBM+IDW,
+relative_equal vs relative_pooled,PM10,0,0.0,LightGBM+IDW,LightGBM+IDW,
+year 2019,PM10,1,,Kriging,Kriging,IDW|Ridge
+year 2020,PM10,1,,LightGBM+IDW,LightGBM+IDW,IDW|RF
+year 2021,PM10,0,,LightGBM+IDW,LightGBM+IDW,
+year 2022,PM10,0,,Kriging,Kriging,
+year 2023,PM10,0,,LightGBM+IDW,LightGBM+IDW,
+year 2024,PM10,3,,LightGBM+IDW,Kriging,IDW|XGBoost; IDW|LightGBM; LightGBM+IDW|Kriging
+year 2025,PM10,2,,LightGBM+IDW,LightGBM+IDW,IDW|RF; LightGBM|Kriging
+year 2026,PM10,0,,LightGBM+IDW,LightGBM+IDW,
+equal vs pooled,NO2,2,1.8376809090186728,LightGBM+IDW,LightGBM,
+equal vs station,NO2,2,0.43974296660014994,LightGBM+IDW,LightGBM,
+equal vs population,NO2,1,2.367172273474862,LightGBM+IDW,LightGBM+IDW,
+equal vs area,NO2,2,0.30938889541863945,LightGBM+IDW,LightGBM+IDW,
+pooled vs station,NO2,0,0.0,LightGBM,LightGBM,
+pooled vs population,NO2,1,0.6235124367421354,LightGBM,LightGBM+IDW,
+pooled vs area,NO2,4,3.1884496540567797,LightGBM,LightGBM+IDW,
+rmse_equal vs rmse_pooled,NO2,3,0.7718828113030487,LightGBM,LightGBM,
+relative_equal vs relative_pooled,NO2,3,2.0357306913400963,LightGBM+IDW,LightGBM+IDW,
+year 2019,NO2,6,,XGBoost,LightGBM+IDW,IDW|Kriging; Ridge|RF; RF|XGBoost; XGBoost|LightGBM; XGBoost|LightGBM+IDW; LightGBM|LightGBM+IDW
+year 2020,NO2,4,,LightGBM+IDW,LightGBM+IDW,Ridge|RF; RF|XGBoost; RF|LightGBM; XGBoost|LightGBM
+year 2021,NO2,3,,LightGBM,LightGBM+IDW,RF|XGBoost; RF|LightGBM; LightGBM|LightGBM+IDW
+year 2022,NO2,4,,LightGBM+IDW,LightGBM,Ridge|RF; Ridge|XGBoost; RF|XGBoost; LightGBM|LightGBM+IDW
+year 2023,NO2,7,,LightGBM+IDW,LightGBM,IDW|Kriging; Ridge|RF; Ridge|XGBoost; Ridge|LightGBM+IDW; RF|XGBoost; RF|LightGBM+IDW; LightGBM|LightGBM+IDW
+year 2024,NO2,4,,LightGBM,LightGBM,Ridge|RF; Ridge|XGBoost; RF|XGBoost; RF|LightGBM+IDW
+year 2025,NO2,5,,LightGBM+IDW,LightGBM,Ridge|RF; Ridge|XGBoost; RF|XGBoost; XGBoost|LightGBM; LightGBM|LightGBM+IDW
+year 2026,NO2,2,,LightGBM+IDW,LightGBM+IDW,Ridge|XGBoost; RF|XGBoost
+equal vs pooled,SO2,4,1.413966623487455,Kriging,LightGBM+IDW,
+equal vs station,SO2,3,1.1838732004122348,Kriging,Kriging,
+equal vs population,SO2,10,1.6537061210715873,Kriging,Ridge,
+equal vs area,SO2,1,0.43010126409400606,Kriging,Kriging,
+pooled vs station,SO2,1,0.3980991865669218,LightGBM+IDW,Kriging,
+pooled vs population,SO2,10,1.6537061210715873,LightGBM+IDW,Ridge,
+pooled vs area,SO2,5,2.335250052075021,LightGBM+IDW,Kriging,
+rmse_equal vs rmse_pooled,SO2,5,1.9281726700706974,LightGBM+IDW,LightGBM+IDW,
+relative_equal vs relative_pooled,SO2,6,1.6996272091068816,Kriging,XGBoost,
+year 2019,SO2,4,,Kriging,LightGBM+IDW,IDW|Ridge; RF|XGBoost; XGBoost|Kriging; LightGBM+IDW|Kriging
+year 2020,SO2,7,,Kriging,LightGBM+IDW,IDW|Ridge; IDW|LightGBM; Ridge|RF; Ridge|LightGBM; RF|LightGBM; XGBoost|Kriging; LightGBM+IDW|Kriging
+year 2021,SO2,10,,Kriging,LightGBM+IDW,Ridge|Kriging; RF|XGBoost; RF|LightGBM+IDW; RF|Kriging; XGBoost|LightGBM; XGBoost|LightGBM+IDW; XGBoost|Kriging; LightGBM|LightGBM+IDW; LightGBM|Kriging; LightGBM+IDW|Kriging
+year 2022,SO2,10,,RF,XGBoost,Ridge|LightGBM+IDW; Ridge|Kriging; RF|XGBoost; RF|LightGBM; RF|LightGBM+IDW; XGBoost|LightGBM; XGBoost|Kriging; LightGBM|LightGBM+IDW; LightGBM|Kriging; LightGBM+IDW|Kriging
+year 2023,SO2,8,,Kriging,LightGBM,Ridge|RF; Ridge|Kriging; RF|LightGBM; RF|LightGBM+IDW; XGBoost|LightGBM; XGBoost|Kriging; LightGBM|Kriging; LightGBM+IDW|Kriging
+year 2024,SO2,1,,Kriging,Kriging,Ridge|RF
+year 2025,SO2,2,,Kriging,Kriging,XGBoost|LightGBM; XGBoost|LightGBM+IDW
+year 2026,SO2,2,,Kriging,Kriging,IDW|XGBoost; Ridge|RF
+equal vs pooled,O3,4,3.5513961796492857,Kriging,LightGBM+IDW,
+equal vs station,O3,3,3.4272542176741627,Kriging,Kriging,
+equal vs population,O3,3,2.491898082911825,Kriging,Kriging,
+equal vs area,O3,1,1.3604808736273462,Kriging,Kriging,
+pooled vs station,O3,1,0.1169369870089841,LightGBM+IDW,Kriging,
+pooled vs population,O3,1,1.0765104573255606,LightGBM+IDW,Kriging,
+pooled vs area,O3,3,1.411796476630717,LightGBM+IDW,Kriging,
+rmse_equal vs rmse_pooled,O3,3,4.872958288261288,Kriging,Kriging,
+relative_equal vs relative_pooled,O3,4,1.8189492270787542,LightGBM+IDW,Kriging,
+year 2019,O3,5,,Kriging,LightGBM+IDW,IDW|Ridge; RF|Kriging; XGBoost|Kriging; LightGBM|Kriging; LightGBM+IDW|Kriging
+year 2020,O3,8,,Kriging,LightGBM+IDW,IDW|RF; IDW|XGBoost; IDW|LightGBM; IDW|LightGBM+IDW; Ridge|XGBoost; RF|Kriging; LightGBM|Kriging; LightGBM+IDW|Kriging
+year 2021,O3,5,,Kriging,LightGBM+IDW,IDW|LightGBM+IDW; Ridge|RF; Ridge|XGBoost; Ridge|LightGBM; LightGBM+IDW|Kriging
+year 2022,O3,3,,Kriging,Kriging,IDW|LightGBM; IDW|LightGBM+IDW; Ridge|XGBoost
+year 2023,O3,1,,Kriging,LightGBM+IDW,LightGBM+IDW|Kriging
+year 2024,O3,1,,Kriging,Kriging,RF|XGBoost
+year 2025,O3,1,,LightGBM+IDW,Kriging,LightGBM+IDW|Kriging
+year 2026,O3,4,,Kriging,Kriging,IDW|LightGBM; IDW|LightGBM+IDW; Ridge|RF; LightGBM|LightGBM+IDW

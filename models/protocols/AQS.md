@@ -1,0 +1,12 @@
+# External replication of geographic weighting with EPA AirData
+
+Protocol fixed before downloading or scoring the United States records. The replication targets the sensitivity of a paired model comparison to the weights assigned to geographic units, using an independent monitoring network. It uses a simpler set of model inputs and does not validate the archived Turkish maps or the adaptive residual model.
+
+- Source: US EPA Air Quality System daily PM10 mass, parameter 81102, 2022–2025. Use 48 contiguous states and Washington, DC; locations with valid coordinates, arithmetic means at least zero, 24-hour samples at reported standard conditions, and records with no exceptional events. Where duplicates remain, prioritize completeness metrics and lower POC, then take the median of tied values.
+- Geographic unit: state. Assign sorted state codes to three groups by shuffling with NumPy seed 42, independent of the recorded concentrations. Hold out all sites in one state group at a time. Train on 2022–2024 and evaluate 2025. Source monitors must appear in training outside the held-out states. Use the reporting subset of the nearest ten eligible monitors on the target date, inverse-square distance with a 0.5 km floor, and a log-transformed concentration. Exclude comparisons without a reporting source from both methods.
+- Compare log-IDW with LightGBM+IDW. The LightGBM includes latitude, longitude and sine/cosine of day of year alongside IDW. Training rows exclude the target monitor from its own IDW feature. Use the settings from the Turkish residual experiment, including 500 trees, with no parameter search.
+- Report equal-state and station-day-pooled MAE gains (IDW minus LightGBM+IDW), 95% percentile bounds from 20,000 paired state resamples, five weights from equal states to proportional to station-days, covariance contribution, and coverage. Opposite signs are a descriptive replication. A consistent ranking across weighting schemes remains an informative outcome. The two country results are reported separately.
+
+## Note added on 27 December 2026
+
+The text above is the original protocol and has not been changed. Its first sentence says that it was fixed before downloading the records. The file was saved on 17 December 2026 at 13:49 and the scores at 14:27 local time on the same day. The time of the download was not recorded, so only the order of protocol and scores can be shown. The paper therefore says that the protocol was written before the scores were computed.

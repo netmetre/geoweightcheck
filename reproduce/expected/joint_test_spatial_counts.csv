@@ -1,0 +1,2 @@
+significant,expected,p,p_NO2,p_O3,p_PM10,p_SO2,range_km_NO2,nugget_NO2,range_km_O3,nugget_O3,range_km_PM10,nugget_PM10,range_km_SO2,nugget_SO2
+11,4.19945,0.06264686765661717,0.011449427528623568,0.4376281185940703,1.0,0.4343282835858207,500,0.2,500,0.2,800,0.6,800,0.6
