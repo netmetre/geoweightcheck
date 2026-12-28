@@ -1,5 +1,5 @@
 """Sensitivity of model comparisons to geographic weights."""
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 from .compare import (chance_of_changes, compare_pairs, compare_weights, gain_profile, joint_shift_test,
                       order_changes, rank_models)

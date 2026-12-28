@@ -16,8 +16,10 @@ import numpy as np
 import pandas as pd
 
 import formations
+import further_data
 import geoweightcheck as gw
 import neighbor_similarity
+import reference_range
 import v3_checks
 import yearly_reversed_pairs
 
@@ -313,6 +315,18 @@ def main():
     neighbors(out)
     added_checks(out)
     summary.to_csv(out / "table_chance_test.csv", index=False)
+    more, stored = further_data.table(), further_data.expected()
+    more.to_csv(out / "table_further_data.csv", index=False)
+    ranges = reference_range.table()
+    ranges.to_csv(out / "table_reference_range.csv", index=False)
+    reference_range.totals().to_csv(out / "table_reference_total.csv", index=False)
+    reference_range.best_method().to_csv(out / "table_best_method.csv", index=False)
+    benchmarks = pd.read_csv(further_data.RESULTS / "analysis/benchmarks.csv").query("level == 'primary' and dropped == 'none'").set_index(["data", "target", "error"])
+    part = ranges[~ranges.data.isin(["air quality", "sonic logs"])]
+    stored_ranges = benchmarks.loc[list(zip(part.data, part.target, part.error))]
+    check("further data sets: reversed pairs per target", part.reversed, stored_ranges.reversed)
+    check("further data sets: expected reversals per target", part.expected, stored_ranges.expected_random, 0.1)
+    check("further data sets: pairs, reversed and above each limit", more[more.columns[2:]], stored[more.columns[2:]])
     if not args.no_figures:
         subprocess.run([sys.executable, str(HERE / "figures.py"), str(out)], check=True)
     result = pd.DataFrame(CHECKS)

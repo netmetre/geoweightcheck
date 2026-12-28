@@ -1,5 +1,5 @@
 """Draw Fig. 1 (simulation), the last panel of Fig. 2 (records per province), Fig. 3 (benchmark),
-Fig. 4 (regional gains) and Fig. 5 (wells).
+Fig. 4 (wells), Fig. 5 (reversals against random assignment, and further data sets) and Fig. S1 of Supplementary File 1 (regional gains).
 
 usage: python reproduce/figures.py OUTPUT_FOLDER   (run reproduce.py first)
 
@@ -120,7 +120,7 @@ c.set_ylabel("Random assignments (%)")
 tag(c, "c", -.2)
 fig.savefig(out / "Fig3.pdf")
 
-# Fig. 5
+# Fig. 4
 D = pd.read_csv(data / "well_scores.csv")
 K = {"depth_trend": "Depth trend", "linear": "Linear", "quadratic": "Quadratic", "knn": "Nearest neighbors", "rf": "Random forest", "extra_trees": "Extra trees", "lgbm": "LightGBM"}
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.4, 2.6), layout="constrained")
@@ -143,7 +143,7 @@ b.set_ylabel("Gain of extra trees over\nrandom forest (µs/ft)")
 b.set_ylim(-2.4, 1.5)
 b.legend(loc="lower right", ncol=2)
 tag(b, "b", -.24)
-fig.savefig(out / "Fig5.pdf")
+fig.savefig(out / "Fig4.pdf")
 
 # Fig. 2, last panel
 fig, ax = plt.subplots(figsize=(6.4, 1.75), layout="constrained")
@@ -160,7 +160,7 @@ ax.legend(ncol=4, loc="upper right")
 ax.text(0.005, .06, "(e)", transform=ax.transAxes)
 fig.savefig(out / "Fig2_records_per_province.pdf")
 
-# Fig. 4
+# Fig. S1
 D = pd.read_csv(data / "region_pairs.csv", dtype={"region": str})
 S = [("US", "PM10", "US-2025", "PM$_{10}$, United States, 2025"), ("TR", "NO2", "2026-Jan-Jul", "NO$_2$, Türkiye, Jan–Jul 2026"),
      ("TR", "PM10", "2026-Aug-Oct", "PM$_{10}$, Türkiye, Aug–Oct 2026"), ("TR", "O3", "2026-Aug-Oct", "O$_3$, Türkiye, Aug–Oct 2026")]
@@ -191,4 +191,41 @@ for k, (n, p, t, ti) in enumerate(S):
         a.set_ylabel("Gain of fusion over IDW (µg/m³)")
     if k == 0:
         a.legend(loc="upper left")
-fig.savefig(out / "Fig4.pdf")
+fig.savefig(out / "FigS1.pdf")
+
+# Fig. 5
+R = pd.read_csv(out / "table_reference_range.csv").query("error == 'mae'").iloc[::-1].reset_index(drop=True)
+LABEL = {"PM10": "PM$_{10}$", "NO2": "NO$_2$", "SO2": "SO$_2$", "O3": "O$_3$", "well": "Sonic log, wells", "formation": "Sonic log, formations",
+         "group": "Sonic log, groups", "bulk_density": "Soil bulk density", "cec": "Soil cation exchange", "water_1500kpa": "Soil water content",
+         "thickness": "Ice thickness", "respiration": "Soil respiration", "nitrate": "Ocean nitrate", "oxygen": "Ocean oxygen",
+         "phosphate": "Ocean phosphate", "silicate": "Ocean silicate"}
+fig, (a, b) = plt.subplots(1, 2, figsize=(6.4, 3.5), layout="constrained")
+a.hlines(R.index, R.low, R.high, color="#B8C9D6", lw=5, label="95% range at random")
+a.plot(R.expected, R.index, "|", color="#333", ms=7, mew=1.2, label="mean at random")
+a.plot(R.reversed, R.index, "o", color="#C44E00", ms=4, label="observed")
+a.set_yticks(R.index, [LABEL[k] for k in R.target])
+a.tick_params(axis="y", length=0)
+a.set_xticks(range(0, 13, 3))
+a.set(xlabel="Reversed pairs of 21", xlim=(-.4, 13.5), ylim=(-.7, 15.7))
+a.legend(loc="upper center", bbox_to_anchor=(.3, -.17), ncols=2, columnspacing=1, handletextpad=.4)
+Q = pd.read_csv(data.parents[1] / "further_data/results/analysis/pairs.csv")
+Q = Q[(Q.error == "mae") & (Q.dropped == "none") & (Q.level == "primary")]
+Q["cv"] = Q.t / Q["lambda"]
+KIND = {"soil": ("Soil properties", "#C44E00", "s"), "ice": ("Ice thickness", "#0072B2", "o"),
+        "respiration": ("Soil respiration", "#5B5B5B", "^"), "ocean": ("Ocean chemistry", "#7A3E8E", "D")}
+for k, (name, color, marker) in KIND.items():
+    g = Q[Q.data == k]
+    b.scatter(g.cv[~g.reversed], g.t[~g.reversed], s=11, marker=marker, facecolor="white", edgecolor=color, lw=.6)
+    b.scatter(g.cv[g.reversed], g.t[g.reversed], s=19, marker=marker, color=color, edgecolor="black", lw=.5, zorder=3)
+x = np.linspace(.6, 4, 60)
+b.plot(x, 2 * x, color="#333", lw=1)
+b.axhline(1.96, color="#333", lw=.8, ls="--")
+b.text(4.03, 8, "ratio 2", va="center")
+b.text(4.03, 1.96, "|t| 1.96", va="center")
+b.set(yscale="log", ylim=(.012, 60), xlim=(.6, 4), xlabel="Coefficient of variation of record counts", ylabel="|t| of regional gains")
+b.set_yticks([.1, 1, 10], ["0.1", "1", "10"])
+b.legend(handles=[Line2D([], [], ls="", marker=m, color=c, ms=4.5, label=n) for n, c, m in KIND.values()],
+         loc="upper center", bbox_to_anchor=(.5, -.17), ncols=2, columnspacing=1, handletextpad=.2)
+tag(a, "a", -.55)
+tag(b, "b", -.18)
+fig.savefig(out / "Fig5.pdf")
