@@ -1,0 +1,73 @@
+data,target,method,mae_equal,mae_pooled,r2_pooled
+soil,cec,training mean,10.6658,10.1677,-0.007
+soil,cec,linear,5.028,4.8232,0.7221
+soil,cec,quadratic,4.9594,4.7591,0.739
+soil,cec,knn,4.7729,4.7264,0.7349
+soil,cec,rf,4.742,4.6533,0.7305
+soil,cec,extra_trees,4.7678,4.6153,0.7363
+soil,cec,lgbm,4.6572,4.6158,0.7389
+soil,cec,xgb,4.6789,4.6168,0.7388
+soil,bulk_density,training mean,0.2886,0.2396,-0.0147
+soil,bulk_density,linear,0.2152,0.1891,0.3928
+soil,bulk_density,quadratic,0.1787,0.1641,0.5226
+soil,bulk_density,knn,0.183,0.1673,0.5097
+soil,bulk_density,rf,0.1639,0.1541,0.5711
+soil,bulk_density,extra_trees,0.1659,0.1544,0.5742
+soil,bulk_density,lgbm,0.1634,0.1551,0.5672
+soil,bulk_density,xgb,0.1647,0.1557,0.5602
+soil,water_1500kpa,training mean,6.6593,6.2291,-0.0053
+soil,water_1500kpa,linear,2.4296,2.4525,0.8081
+soil,water_1500kpa,quadratic,2.4101,2.4544,0.8028
+soil,water_1500kpa,knn,2.4679,2.4893,0.7933
+soil,water_1500kpa,rf,2.3624,2.4225,0.7922
+soil,water_1500kpa,extra_trees,2.378,2.4446,0.7787
+soil,water_1500kpa,lgbm,2.383,2.5034,0.7647
+soil,water_1500kpa,xgb,2.3825,2.5105,0.7677
+ice,thickness,training mean,126.5475,117.8539,-0.0266
+ice,thickness,linear,55.8876,77.5554,0.4445
+ice,thickness,quadratic,51.1319,72.9667,0.4722
+ice,thickness,knn,39.2634,74.884,0.4257
+ice,thickness,rf,39.2451,67.8823,0.4736
+ice,thickness,extra_trees,36.0918,61.285,0.6095
+ice,thickness,lgbm,37.5643,65.2627,0.5197
+ice,thickness,xgb,38.2417,63.564,0.5635
+respiration,respiration,training mean,410.8299,389.9055,-0.0154
+respiration,respiration,linear,368.2154,361.2819,0.1159
+respiration,respiration,quadratic,385.2118,395.6918,-0.0445
+respiration,respiration,knn,379.732,384.275,0.0191
+respiration,respiration,rf,391.5655,382.4386,0.0276
+respiration,respiration,extra_trees,372.2588,370.8673,0.0807
+respiration,respiration,lgbm,414.0061,408.9088,-0.1087
+respiration,respiration,xgb,439.6041,415.17,-0.1575
+ocean,oxygen,training mean,60.4475,81.4335,-0.0503
+ocean,oxygen,linear,45.5632,58.4074,0.3678
+ocean,oxygen,quadratic,42.2944,52.323,0.5554
+ocean,oxygen,knn,25.1368,30.3018,0.7829
+ocean,oxygen,rf,18.2838,25.8079,0.8168
+ocean,oxygen,extra_trees,20.2911,25.7969,0.8446
+ocean,oxygen,lgbm,20.0801,26.3156,0.8315
+ocean,oxygen,xgb,19.659,26.3977,0.8318
+ocean,phosphate,training mean,0.8051,0.8676,-0.0209
+ocean,phosphate,linear,0.4443,0.4733,0.5463
+ocean,phosphate,quadratic,0.3747,0.4362,0.6385
+ocean,phosphate,knn,0.2299,0.2571,0.8205
+ocean,phosphate,rf,0.1567,0.189,0.8872
+ocean,phosphate,extra_trees,0.1717,0.1986,0.8901
+ocean,phosphate,lgbm,0.1599,0.1969,0.8874
+ocean,phosphate,xgb,0.1585,0.2033,0.8745
+ocean,silicate,training mean,40.5518,34.6322,-0.0124
+ocean,silicate,linear,29.7936,21.9837,0.5514
+ocean,silicate,quadratic,24.2611,17.7317,0.6575
+ocean,silicate,knn,13.3302,10.0395,0.8038
+ocean,silicate,rf,6.9664,6.3431,0.9262
+ocean,silicate,extra_trees,8.0048,6.9404,0.9248
+ocean,silicate,lgbm,7.0017,6.6369,0.9312
+ocean,silicate,xgb,6.753,6.7868,0.913
+ocean,nitrate,training mean,12.8465,13.047,-0.059
+ocean,nitrate,linear,6.4996,6.0518,0.7082
+ocean,nitrate,quadratic,5.679,5.4184,0.7504
+ocean,nitrate,knn,3.3099,3.1263,0.8682
+ocean,nitrate,rf,2.0142,2.2262,0.9242
+ocean,nitrate,extra_trees,2.2385,2.3627,0.9291
+ocean,nitrate,lgbm,2.0551,2.2906,0.9249
+ocean,nitrate,xgb,2.0089,2.404,0.9062

@@ -12,6 +12,7 @@
     python reproduce/joint_test_level.py reproduce/data reproduce/output/joint_test_level.csv   # a few seconds on four cores
     python -m pip install scipy
     python reproduce/joint_test_neighbors.py reproduce/data reproduce/output   # half a minute
+    python reproduce/studentized_ratio.py . reproduce/output   # studentized ratio and other choices in the joint test
 
 Add `--no-figures` to run without Matplotlib. Results go to `reproduce/output`.
 
@@ -43,13 +44,20 @@ Add `--no-figures` to run without Matplotlib. Results go to `reproduce/output`.
 | `table_additional_tests.csv` | the 13 comparisons of LightGBM+IDW (fusion) with IDW |
 | `us_leave_one_state_out.csv`, `us_division_bootstrap.csv` | sensitivity of the US test |
 | `table_coverage.csv` | simulated coverage of the shift intervals |
-| `Fig1.pdf`, `Fig3.pdf`, `Fig4.pdf`, `Fig5.pdf` | figures of the same number |
+| `table_reference_range.csv` | observed order changes in 16 comparisons, with mean and 95% range under random assignment (Fig. 5a), for MAE and squared error |
+| `table_reference_total.csv` | the 16 comparisons taken together, subsets of them, and the total with other regional units, against random assignment |
+| `table_best_method.csv` | targets whose best method changes with the average, against random assignment (methods within 0.1% are tied) |
+| `table_further_data.csv` | pairs, reversed pairs and pairs above three limits in the four further data sets |
+| `Fig1.pdf`, `Fig3.pdf`, `Fig4.pdf`, `Fig5.pdf`, `FigS1.pdf` | figures of the same number. Fig. S1 is in Supplementary File 1 |
 | `Fig2_records_per_province.pdf` | records per province. The station maps of Fig. 2 need the station data |
+| `studentized_ratio*.csv`, `joint_test_choices.csv` | studentized lead ratio, and the joint test with other thresholds, error measures and years |
 | `verification.csv` | comparison with `reproduce/expected` |
 
 The files in `expected` come from the original analysis scripts, which started from the model predictions and did not use this package. The checks added in version 0.3.0 use its function `chance_sd`. All values agree to 1e-6 or better, with two exceptions. The scores by formation and by group are stored in single precision, and the comparison allows a difference of 1e-5. The census-division interval was drawn from another random stream.
 
 `v3_checks.py` is run by `reproduce.py`. `formations.py` needs the errors of single samples, which `models/wells/formations_fit.py` writes. `reproduce.py` repeats its first fold division from the stored scores. `record_caps_wells.csv`, `fold_effect_wells.csv` and the other fold divisions in `formation_summary.csv` can only be recomputed with the refitted models.
+
+The test on four further public data sets and the simulation of the limits have their own folder, [further_data](../further_data/README.md), with protocol, scripts, tables and results. `reproduce.py` runs `further_data.py`, which counts the pairs again with the functions of this package, and `reference_range.py`, which compares the number of order changes with random assignment.
 
 ## Data
 

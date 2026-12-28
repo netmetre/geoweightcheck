@@ -1,0 +1,11 @@
+level,outcome,observed,random_mean,random_low,random_high,p
+primary,reversed,26,16.8554,8.0,28.0,0.0576
+primary,best_changes,5,3.5042,1.0,6.0,0.2288
+primary,reversed above lambda limit,1,0.1231,0.0,1.0,0.0949
+primary,reversed above lambda_s limit,3,1.2883,0.0,7.0,0.177
+primary,reversed above t limit,7,2.8874,0.0,10.0,0.1059
+second,reversed,11,11.7274,6.0,19.0,0.6157
+second,best_changes,2,3.053,1.0,6.0,0.8828
+second,reversed above lambda limit,1,0.1426,0.0,1.0,0.109
+second,reversed above lambda_s limit,1,1.2212,0.0,5.0,0.6297
+second,reversed above t limit,3,1.3848,0.0,6.0,0.1712

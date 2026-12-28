@@ -1,6 +1,8 @@
 # geoweightcheck
 
-`geoweightcheck` tests whether a comparison of spatial models depends on how regions are weighted. Pooled validation errors count every record equally, so regions with many stations dominate. Averaging errors by region first gives every region the same say. The two averages can favor different models even though the predictions are the same.
+`geoweightcheck` asks what it means when two averages of the same validation errors rank spatial models differently. Pooled errors count every record equally, so regions with many stations dominate. Averaging errors by region first gives every region the same say. The two averages can favor different models even though the predictions are the same.
+
+Such a reversal is easily read as a regional effect. But uneven record counts reverse close rankings even if they are assigned to regions at random. The package computes this reference, the number of reversals expected at random, and tests whether errors and record counts are related.
 
 The package needs one table: the error of each model and the number of held-out records in each region. No model is refitted.
 
@@ -11,7 +13,7 @@ It reports, for every pair of models:
 - the effective number of regions behind the pooled average
 - a studentized permutation test of the shift: are gains related to record counts? A joint version covers all pairs
 - the correlation of gains and counts, and the critical value it must exceed for the order to change
-- the lead relative to the chance variation of the shift, which shows how easily the order could change if counts were assigned to regions at random
+- the lead ratio, which is the lead relative to the chance variation of the shift. It shows which orders random counts could reverse. It is a reference, not the probability that the order holds
 
 It also compares other weights (such as population or area), removes one region at a time, and estimates how many order changes would arise if record counts were assigned to regions at random.
 
@@ -23,7 +25,7 @@ Download or clone this repository, then run in its folder:
 
     python -m pip install ".[plot]"
 
-No GPU or special hardware is needed. All results in the `reproduce` folder were computed on an ordinary CPU.
+No GPU or special hardware is needed. All results in the `reproduce` and `further_data` folders were computed on an ordinary CPU.
 
 ## Quick start
 
@@ -51,7 +53,9 @@ To start from held-out predictions instead of regional errors, use `regional_sco
 
 ## Limits to keep in mind
 
-A large lead ratio is not a guarantee. A lead of more than twice the chance variation rarely changes order only if record counts can be treated as assigned to regions at random. The ratio does not protect against two other cases: gains that are related to counts, and gains whose spread grows with the count. In simulations of the second case (81 regions, coefficient of variation of the counts 1.4, standard deviation proportional to the square root of the count, no correlation), 18% of orders changed at a ratio of 2 instead of 2%. The exact rule for the data at hand compares `correlation` with `critical_correlation`.
+A large lead ratio is not a guarantee. In four public data sets, 2 of 99 model pairs with a ratio above 2 changed order, against 0.1 expected if counts were assigned to regions at random. In all, 29 of 189 pairs changed order, against 16 expected. Single comparisons rarely differ from chance: over all 16 comparisons of the paper, none had more changes than its 95% range under random assignment, but together there were 41 against 28 expected (one-sided p = 0.04). This excess depends on the regional unit: with counties, surveys, studies and cruises as regions of the four data sets, the total was 20 against 24. The ratio sorted pairs no better than the lead in percent, and it is a weak guide from one set of regions to another. To see whether an order changes in your own data, compare the two averages. See [further_data](further_data/README.md).
+
+A lead of more than twice the chance variation rarely changes order only if record counts can be treated as assigned to regions at random. The ratio does not protect against two other cases: gains that are related to counts, and gains whose spread grows with the count. In simulations of the second case (81 regions, coefficient of variation of the counts 1.4, standard deviation proportional to the square root of the count, no correlation), 18% of orders changed at a ratio of 2 instead of 2%. The exact rule for the data at hand compares `correlation` with `critical_correlation`.
 
 A test of the shift that is not significant is no guarantee either. One large region can change the order without a significant test. Repeat the comparison without the largest region (`leave_one_out`).
 
@@ -69,6 +73,7 @@ The test assumes that regions are exchangeable. It rejects too often when counts
 | `docs/user_guide.md` | method, inputs, outputs, options and limits |
 | `examples` | two tutorials: `us_pm10.py` (regional errors) and `from_predictions.py` (raw predictions) |
 | `reproduce` | data and scripts that recompute the results of the paper |
+| `further_data` | comparison with random assignment on soil, ice, soil respiration and ocean data, with protocol, scripts, tables and results |
 | `models` | scripts that trained the models compared in the paper |
 | `tests` | test suite |
 
@@ -85,4 +90,4 @@ This takes about 20 seconds. It writes the tables and the figures to `reproduce/
 
 ## Cite and license
 
-Please cite the software with the information in `CITATION.cff`. The code is available under the MIT license. Source measurements remain subject to the terms of their providers, listed in [reproduce/README.md](reproduce/README.md).
+Please cite the software with the information in `CITATION.cff`. The code is available under the MIT license. Source measurements remain subject to the terms of their providers, listed in [reproduce/README.md](reproduce/README.md) and [further_data/README.md](further_data/README.md).

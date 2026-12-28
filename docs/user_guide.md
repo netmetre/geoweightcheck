@@ -16,7 +16,7 @@ If counts were assigned to regions at random, the shift would have mean zero and
 
     chance_sd = sd(d) * sqrt(1 / R_eff - 1 / R)
 
-where `sd(d)` is the sample standard deviation of the regional gains, `R` the number of regions and `R_eff` the effective number when pooling. This is exact over all assignments. `lead_ratio` is the absolute equal-region gain divided by `chance_sd`. Under a normal approximation, and only if counts are assigned to regions at random, the order changes with probability `Phi(-lead_ratio)`: about 16% for a ratio of 1 and 2% for a ratio of 2.
+where `sd(d)` is the sample standard deviation of the regional gains, `R` the number of regions and `R_eff` the effective number when pooling. This is exact over all assignments. `lead_ratio` is the absolute equal-region gain divided by `chance_sd`. Under a normal approximation, and only if counts are assigned to regions at random, the order changes with probability `Phi(-lead_ratio)`: about 16% for a ratio of 1 and 2% for a ratio of 2. Real counts are not assigned at random, so this is a reference and not the probability that the order changes in your data. The two averages themselves show whether an order changes. The ratio shows how that compares with random counts. In four public data sets, 2 of 99 pairs above a ratio of 2 changed order, against 0.1 expected at random (`further_data`). `chance_of_changes` gives the expected number of changes for a whole comparison and its range.
 
 The ratio can also be written as
 

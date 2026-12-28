@@ -1,0 +1,9 @@
+benchmark,regions,log_counts,gains_median,gains_max
+ice__thickness__glacier,637,0.355,0.243,0.378
+ocean__nitrate__square,220,0.284,0.296,0.485
+ocean__oxygen__square,237,0.244,0.287,0.431
+ocean__phosphate__square,221,0.267,0.37,0.497
+ocean__silicate__square,220,0.293,0.409,0.582
+soil__bulk_density__state,51,0.396,0.119,0.298
+soil__cec__state,51,0.402,0.048,0.335
+soil__water_1500kpa__state,51,0.439,-0.028,0.032

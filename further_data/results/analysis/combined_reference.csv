@@ -1,0 +1,21 @@
+error,level,outcome,observed,random_mean,random_low,random_high,p
+mae,primary,reversed,29,16.2288,8.0,26.0,0.0096
+mae,primary,best_changes,5,3.1098,1.0,6.0,0.148
+mae,primary,reversed above lambda limit,2,0.1264,0.0,1.0,0.0186
+mae,primary,reversed above lambda_s limit,4,1.5047,0.0,6.0,0.1114
+mae,primary,reversed above t limit,8,2.8102,0.0,8.0,0.039
+mae,second,reversed,8,11.8224,6.0,19.0,0.9098
+mae,second,best_changes,2,3.141,1.0,6.0,0.8994
+mae,second,reversed above lambda limit,1,0.133,0.0,1.0,0.1034
+mae,second,reversed above lambda_s limit,1,1.0638,0.0,4.0,0.5859
+mae,second,reversed above t limit,2,0.8094,0.0,4.0,0.1887
+mse,primary,reversed,42,22.5054,13.0,34.0,0.0007
+mse,primary,best_changes,7,3.9129,1.0,7.0,0.0295
+mse,primary,reversed above lambda limit,1,0.1472,0.0,2.0,0.107
+mse,primary,reversed above lambda_s limit,0,1.4884,0.0,5.0,1.0
+mse,primary,reversed above t limit,5,2.2298,0.0,7.0,0.1306
+mse,second,reversed,9,11.845,6.0,19.0,0.8302
+mse,second,best_changes,2,2.5764,0.0,5.0,0.7927
+mse,second,reversed above lambda limit,1,0.138,0.0,1.0,0.1193
+mse,second,reversed above lambda_s limit,0,1.2474,0.0,5.0,1.0
+mse,second,reversed above t limit,3,0.6064,0.0,4.0,0.0614

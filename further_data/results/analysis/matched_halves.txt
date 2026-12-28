@@ -1,0 +1,11 @@
+halves ice__thickness__glacier | all 4200 478 | above ratio 2: 1330 | reversed among as many top pairs: {'lambda': 98, 't': 82, 'lead': 67}
+halves ocean__nitrate__square | all 4200 434 | above ratio 2: 2813 | reversed among as many top pairs: {'lambda': 44, 't': 0, 'lead': 2}
+halves ocean__oxygen__square | all 4200 535 | above ratio 2: 2447 | reversed among as many top pairs: {'lambda': 76, 't': 25, 'lead': 0}
+halves ocean__phosphate__square | all 4200 380 | above ratio 2: 2666 | reversed among as many top pairs: {'lambda': 34, 't': 0, 'lead': 0}
+halves ocean__silicate__square | all 4200 468 | above ratio 2: 2944 | reversed among as many top pairs: {'lambda': 86, 't': 4, 'lead': 22}
+halves respiration__respiration__country | all 4200 399 | above ratio 2: 863 | reversed among as many top pairs: {'lambda': 44, 't': 29, 'lead': 21}
+halves soil__bulk_density__state | all 4200 490 | above ratio 2: 2933 | reversed among as many top pairs: {'lambda': 89, 't': 84, 'lead': 26}
+halves soil__cec__state | all 4200 684 | above ratio 2: 2304 | reversed among as many top pairs: {'lambda': 228, 't': 217, 'lead': 192}
+halves soil__water_1500kpa__state | all 4200 1442 | above ratio 2: 761 | reversed among as many top pairs: {'lambda': 273, 't': 269, 'lead': 299}
+halves ALL | all 37800 5310 | above ratio 2: 19061 | reversed among as many top pairs: {'lambda': 972, 't': 705, 'lead': 737}
+Turkey, year to next year | all 504 90 | above ratio 2: 143 | reversed among as many top pairs: {'lambda': 8, 't': 6, 'lead': 1}
