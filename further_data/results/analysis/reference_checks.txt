@@ -1,0 +1,33 @@
+glacier: Moran I of log counts 0.40, reached 0.42 at 10 km
+square: Moran I of log counts 0.24, reached 0.36 at 1200 km
+state: Moran I of log counts 0.40, reached 0.40 at 800 km
+mae free    all                29 reversed, 16.2 expected (8 to 27), p = 0.011
+mae free    without glacier    27 reversed, 14.2 expected (7 to 24), p = 0.009
+mae free    without square     18 reversed, 11.5 expected (5 to 20), p = 0.080
+mae free    without country    27 reversed, 12.6 expected (6 to 21), p = 0.004
+mae free    without state      15 reversed, 10.3 expected (4 to 19), p = 0.133
+mae spatial all                29 reversed, 16.9 expected (9 to 27), p = 0.018
+mae spatial without glacier    27 reversed, 14.7 expected (7 to 25), p = 0.011
+mae spatial without square     18 reversed, 12.0 expected (5 to 21), p = 0.091
+mae spatial without country    27 reversed, 13.3 expected (6 to 22), p = 0.005
+mae spatial without state      15 reversed, 10.6 expected (4 to 19), p = 0.156
+mae signs   all                29 reversed, 17.1 expected (8 to 27), p = 0.014
+mae signs   without glacier    27 reversed, 14.4 expected (6 to 24), p = 0.004
+mae signs   without square     18 reversed, 11.2 expected (5 to 18), p = 0.031
+mae signs   without country    27 reversed, 15.1 expected (6 to 25), p = 0.009
+mae signs   without state      15 reversed, 10.7 expected (3 to 20), p = 0.242
+mse free    all                42 reversed, 22.6 expected (12 to 34), p = 0.001
+mse free    without glacier    37 reversed, 20.2 expected (11 to 31), p = 0.001
+mse free    without square     28 reversed, 16.0 expected (8 to 25), p = 0.007
+mse free    without country    40 reversed, 19.5 expected (10 to 30), p = 0.000
+mse free    without state      21 reversed, 12.0 expected (5 to 21), p = 0.031
+mse spatial all                42 reversed, 23.4 expected (13 to 35), p = 0.001
+mse spatial without glacier    37 reversed, 20.9 expected (11 to 32), p = 0.003
+mse spatial without square     28 reversed, 16.7 expected (8 to 26), p = 0.015
+mse spatial without country    40 reversed, 20.3 expected (11 to 31), p = 0.001
+mse spatial without state      21 reversed, 12.3 expected (6 to 21), p = 0.035
+mse signs   all                42 reversed, 26.9 expected (17 to 38), p = 0.004
+mse signs   without glacier    37 reversed, 23.1 expected (14 to 33), p = 0.003
+mse signs   without square     28 reversed, 17.1 expected (11 to 24), p = 0.002
+mse signs   without country    40 reversed, 24.9 expected (15 to 36), p = 0.004
+mse signs   without state      21 reversed, 15.6 expected (8 to 24), p = 0.197

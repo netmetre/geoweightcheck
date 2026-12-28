@@ -1,0 +1,5 @@
+level,pairs,t_above_ratio_not,t_above_ratio_not_reversed,t_above_ratio_not_expected,largest_t_reversed,top,reversed_in_top_lead_percent,reversed_in_top_t,reversed_in_top_lambda,reversed_in_top_lambda_s
+primary,189,32,6,2.791,6.76,102,3,2,1,0
+second,189,22,2,1.241,3.215,129,3,2,1,0
+single years,840,73,14,3.867,5.876,637,4,4,2,1
+primary and second,378,54,8,4.032,6.76,231,5,4,2,0
